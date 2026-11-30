@@ -46,8 +46,10 @@ const copy = computed(() => language.value === 'zh'
       installLabel: '复制安装命令',
       installCopied: '已复制安装命令',
       dashboardAlt: 'ElementsPanel 数据监控页面，展示实例、节点与系统资源概览',
-      heading: '一切皆插件',
-      introduction: '每个页面、每项功能和每个集成都以插件形式存在。插件按需组合，共同构成完整的 ElementsPanel。',
+      pluginHeading: '一切皆插件',
+      pluginIntroduction: '每个页面、每项功能和每个集成都以插件形式存在。插件按需组合，共同构成完整的 ElementsPanel。',
+      updateHeading: '不间断一键更新',
+      updateIntroduction: '在拥有多个 Daemon 时，不再需要痛苦的一个一个手动升级，在面板内即可一键完成，实例不会被中断。',
     }
   : {
       description: 'The official ElementsPanel website',
@@ -56,8 +58,10 @@ const copy = computed(() => language.value === 'zh'
       installLabel: 'Copy install command',
       installCopied: 'Install command copied',
       dashboardAlt: 'ElementsPanel dashboard showing instances, nodes, and system resources',
-      heading: 'Everything is a plugin',
-      introduction: 'Every page, feature, and integration exists as a plugin. Combine only the plugins you need to create a complete ElementsPanel experience.',
+      pluginHeading: 'Everything is a plugin',
+      pluginIntroduction: 'Every page, feature, and integration exists as a plugin. Combine only the plugins you need to create a complete ElementsPanel experience.',
+      updateHeading: 'One-click updates without downtime',
+      updateIntroduction: 'Update multiple daemons in one click from the panel without interrupting running instances.',
     })
 
 useSeoMeta({
@@ -109,19 +113,36 @@ useSeoMeta({
       </div>
     </section>
 
-    <section class="plugin-section">
-      <div class="site-container plugin-inner">
+    <section class="feature-section">
+      <div class="site-container feature-inner">
         <v-icon
-          class="plugin-icon"
+          class="feature-icon"
           icon="mdi-puzzle-outline"
           aria-hidden="true"
         />
 
-        <div class="plugin-content">
-          <h2>{{ copy.heading }}</h2>
-          <p class="plugin-description">{{ copy.introduction }}</p>
+        <div class="feature-content">
+          <h2>{{ copy.pluginHeading }}</h2>
+          <p class="feature-description">{{ copy.pluginIntroduction }}</p>
         </div>
       </div>
     </section>
+
+    <section class="feature-section feature-section--update" aria-labelledby="update-title">
+      <div class="site-container feature-inner feature-inner--text-first">
+        <div class="feature-content">
+          <h2 id="update-title">{{ copy.updateHeading }}</h2>
+          <p class="feature-description">{{ copy.updateIntroduction }}</p>
+        </div>
+
+        <v-icon
+          class="feature-icon"
+          icon="mdi-update"
+          aria-hidden="true"
+        />
+      </div>
+    </section>
+
+    <DesktopModeSection />
   </div>
 </template>

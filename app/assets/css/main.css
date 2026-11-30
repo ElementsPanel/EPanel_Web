@@ -257,11 +257,15 @@ a {
   height: auto;
 }
 
-.plugin-section {
+.feature-section {
   background: var(--surface);
 }
 
-.plugin-inner {
+.feature-section--update {
+  background: var(--paper);
+}
+
+.feature-inner {
   display: grid;
   padding-block: 112px 124px;
   grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
@@ -269,7 +273,11 @@ a {
   gap: clamp(64px, 10vw, 144px);
 }
 
-.plugin-icon.v-icon {
+.feature-inner--text-first {
+  grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.7fr);
+}
+
+.feature-icon.v-icon {
   width: auto;
   height: auto;
   justify-self: center;
@@ -277,11 +285,11 @@ a {
   font-size: clamp(136px, 16vw, 224px);
 }
 
-.plugin-content {
+.feature-content {
   max-width: 640px;
 }
 
-.plugin-content h2 {
+.feature-content h2 {
   margin: 0;
   color: var(--ink);
   font-size: 56px;
@@ -290,7 +298,7 @@ a {
   line-height: 1.08;
 }
 
-.plugin-description {
+.feature-description {
   max-width: 480px;
   margin: 28px 0 0;
   color: var(--muted);
@@ -759,22 +767,22 @@ a {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   }
 
-  .plugin-inner {
+  .feature-inner {
     padding-block: 72px 80px;
     grid-template-columns: 1fr;
     gap: 36px;
   }
 
-  .plugin-icon.v-icon {
+  .feature-icon.v-icon {
     justify-self: start;
     font-size: 112px;
   }
 
-  .plugin-content h2 {
+  .feature-content h2 {
     font-size: 40px;
   }
 
-  .plugin-description {
+  .feature-description {
     margin-top: 22px;
     font-size: 16px;
   }

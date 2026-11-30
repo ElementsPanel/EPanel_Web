@@ -26,6 +26,21 @@ export default defineNuxtPlugin((nuxtApp) => {
             surface: '#FFFFFF',
           },
         },
+        desktopPreview: {
+          dark: true,
+          colors: {
+            background: '#232429',
+            surface: '#202020',
+            'field-surface': '#202020',
+            'surface-variant': '#303136',
+            'on-background': '#BFBFBF',
+            'on-surface': '#BFBFBF',
+            'on-surface-variant': '#FFFFFF',
+            primary: '#3C89E8',
+            error: '#E84749',
+            info: '#8C8C8C',
+          },
+        },
       },
     },
   })
