@@ -73,6 +73,50 @@ a {
   min-width: 104px;
 }
 
+.header-menu-toggle {
+  display: none;
+}
+
+.header-drawer {
+  top: 0;
+  right: 0;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 12px 16px;
+  border-radius: 16px 0 0 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16);
+}
+
+.header-drawer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-start: 20px;
+}
+
+.header-drawer-nav {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.header-drawer .v-btn--block {
+  justify-content: flex-start;
+}
+
+.header-drawer-transition-enter-active,
+.header-drawer-transition-leave-active {
+  transition: transform 200ms ease;
+}
+
+.header-drawer-transition-enter-from,
+.header-drawer-transition-leave-to {
+  transform: translateX(100%);
+}
+
 /* Match the layout height before Vuetify applies it on mount. */
 .site-banner.v-system-bar {
   height: var(--site-banner-height);
@@ -730,21 +774,19 @@ a {
   }
 
   .header-actions {
-    gap: 2px;
+    display: none;
   }
 
-  .header-nav {
-    gap: 2px;
+  .header-inner .brand {
+    width: 52px;
+    height: 48px;
+    justify-content: center;
   }
 
-  .header-nav .v-btn {
-    min-width: 44px;
-    padding-inline: 6px;
-  }
-
-  .language-toggle.v-btn {
-    min-width: 72px;
-    padding-inline: 8px;
+  .header-menu-toggle {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
   }
 
   .hero {
@@ -800,7 +842,9 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header.v-toolbar {
+  .site-header.v-toolbar,
+  .header-drawer-transition-enter-active,
+  .header-drawer-transition-leave-active {
     transition: none;
   }
 
