@@ -26,6 +26,8 @@ const labels = computed(() => language.value === 'zh'
   ? {
       home: '首页',
       docs: '文档',
+      market: '市场',
+      marketAria: '市场（在新标签页打开）',
       navigation: '主导航',
       homeAria: 'ElementsPanel 首页',
       switchLanguage: 'Switch to English',
@@ -34,6 +36,8 @@ const labels = computed(() => language.value === 'zh'
   : {
       home: 'Home',
       docs: 'Docs',
+      market: 'Market',
+      marketAria: 'Market (opens in a new tab)',
       navigation: 'Main navigation',
       homeAria: 'ElementsPanel home',
       switchLanguage: '切换为中文',
@@ -44,6 +48,7 @@ const labels = computed(() => language.value === 'zh'
 <template>
   <v-app-bar
     class="site-header"
+    style="top: var(--site-banner-height)"
     :class="{ 'is-transparent': isTransparent }"
     :color="isTransparent ? 'transparent' : 'surface'"
     :elevation="0"
@@ -63,6 +68,16 @@ const labels = computed(() => language.value === 'zh'
         <nav class="header-nav" :aria-label="labels.navigation">
           <v-btn to="/" variant="text">{{ labels.home }}</v-btn>
           <v-btn to="/docs" variant="text">{{ labels.docs }}</v-btn>
+          <v-btn
+            href="https://market.elementspanel.top/"
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="text"
+            :aria-label="labels.marketAria"
+          >
+            {{ labels.market }}
+            <v-icon icon="mdi-open-in-new" size="small" class="d-none d-sm-inline-flex ml-1" />
+          </v-btn>
         </nav>
 
         <v-btn

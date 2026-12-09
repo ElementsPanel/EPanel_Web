@@ -14,9 +14,9 @@ function updateActiveHeading() {
   frame = null
   let current = headings[0]
 
-  // Match the scroll-margin-top on headings so the fixed header is cleared.
+  const scrollMarginTop = current ? Number.parseFloat(getComputedStyle(current).scrollMarginTop) : 0
   for (const heading of headings) {
-    if (heading.getBoundingClientRect().top > 97) break
+    if (heading.getBoundingClientRect().top > scrollMarginTop + 1) break
     current = heading
   }
 
